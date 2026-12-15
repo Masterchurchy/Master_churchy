@@ -3,532 +3,116 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b18">
-<meta name="description" content="Meet Master Churchy, a Nigerian spoken-word creator, storyteller and entertainer. Explore Reason With Me, Gold Mentality, Wealth Mindset, and comedy satire, motivation and inspirational content.">
+
 <title>Master Churchy | Official Website</title>
-<style>.video-wrapper {
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 9 / 16;
-  margin: 20px auto;
-  overflow: hidden;
-  border-radius: 14px;
+
+<meta name="description" content="Master Churchy is a Nigerian spoken-word artist, storyteller, educator and entertainer. Explore Reason With Me, Gold Mentality, Wealth Mindset and Comedy Satire.">
+
+
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.video-wrapper iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
-:root {
-  --bg:#080b18;
-  --gold:#e6bd62;
-  --blue:#172858;
-  --white:#f5f3ed;
-  --muted:#b9bfd0;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font:16px/1.7 Arial,sans-serif;
+  background: #080b18;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
 }
-a {color:inherit;text-decoration:none}
-.wrap {width:min(1100px,90%);margin:auto}
 
 header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#080b18f5;
-  border-bottom:1px solid #ffffff20;
+  text-align: center;
+  padding: 25px 15px;
+  border-bottom: 1px solid #d4af37;
 }
-nav {
-  min-height:75px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
+
+header h1 {
+  color: #d4af37;
+  letter-spacing: 3px;
 }
-.brand {
-  font-weight:900;
-  font-size:1.25rem;
-  white-space:nowrap;
+
+header p {
+  color: #aebbd4;
+  font-size: 13px;
 }
-.brand span,h1 span {color:var(--gold)}
-.links {
-  display:flex;
-  flex-wrap:wrap;
-  gap:17px;
-  color:var(--muted);
-  font-size:.85rem;
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
 }
-.links a:hover {color:var(--gold)}
 
 .hero {
-  padding:85px 0;
-  background:
-  radial-gradient(ellipse at 85% 35%,#284b9970,transparent 45%),
-  linear-gradient(125deg,#080b18,#101b3b);
-}
-.hero-grid {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:40px;
-}
-.eyebrow,.tag {
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:.16em;
-  font-size:.78rem;
-  font-weight:bold;
-}
-h1 {
-  font-size:clamp(3.3rem,8vw,6rem);
-  line-height:1;
-  margin:18px 0;
-}
-h2 {
-  font-size:clamp(2rem,4vw,3rem);
-  line-height:1.2;
-  margin:10px 0 20px;
-}
-.lead,.intro {
-  color:var(--muted);
-  font-size:1.08rem;
-  max-width:700px;
-}
-.profile {
-  display:block;
-  width:min(100%,420px);
-  aspect-ratio:1;
-  object-fit:cover;
-  border-radius:50%;
-  border:3px solid var(--gold);
-  box-shadow:0 0 40px #e6bd6255;
-  margin:auto;
-}
-.btn {
-  display:inline-block;
-  padding:12px 20px;
-  border:1px solid var(--gold);
-  border-radius:5px;
-  margin:12px 10px 0 0;
-  transition:.25s;
-}
-.btn:hover {transform:translateY(-3px)}
-.gold {
-  background:var(--gold);
-  color:#111522;
-  font-weight:bold;
-}
-section {padding:75px 0}
-.alt {
-  background:linear-gradient(120deg,#10172b,#111d43);
-  border-block:1px solid #ffffff18;
-}
-.cards {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  margin-top:30px;
-}
-.card,.feature {
-  padding:25px;
-  border:1px solid #ffffff20;
-  border-radius:12px;
-  background:linear-gradient(145deg,#121b33,#0d1223);
-  transition:.25s;
-}
-.card:hover {
-  transform:translateY(-5px);
-  border-color:var(--gold);
-}
-.card h3,.feature h3 {color:var(--gold)}
-.card p {color:var(--muted)}
-.feature {
-  border-color:#e6bd6280;
-  background:linear-gradient(120deg,#0b1020,#172858);
-  padding:35px;
-}
-.quote {
-  font-size:clamp(1.3rem,3vw,2rem);
-  font-weight:bold;
-}
-.socials {
-  display:flex;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-top:25px;
-}
-.socials a {
-  color:var(--gold);
-  border:1px solid #e6bd6255;
-  padding:10px 15px;
-  border-radius:5px;
-}
-.socials a:hover {background:#e6bd6218}
-.contact-box {
-  background:linear-gradient(120deg,#172858,#0b1020);
-  padding:30px;
-  border-radius:12px;
-  border:1px solid #e6bd6255;
-}
-footer {
-  padding:25px 0;
-  border-top:1px solid #ffffff20;
-  color:var(--muted);
-  text-align:center;
-}
-
-@media(max-width:720px) {
-  .hero-grid {grid-template-columns:1fr}
-  .profile {width:min(78%,320px)}
-  .hero {padding:60px 0}
-  .links {gap:9px;justify-content:flex-end;font-size:.76rem}
-  .cards {grid-template-columns:1fr}
-  section {padding:55px 0}
-}
-</style>
-<meta name="google-site-verification" content="b7WlOOu0KiXD51JLZSHV4aCnb7vUoeetNrxd0Zc56w4" />
-</head>
-
-<body>
-
-<header>
-<div class="wrap">
-<nav>
-<a class="brand" href="#home">MASTER <span>CHURCHY</span></a>
-<div class="links">
-<a href="#about">About</a>
-<a href="#reason">Reason With Me</a>
-<a href="#works">My Works</a>
-<a href="#wealth">Wealth</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
-</div>
-</header>
-
-<main>
-
-<!-- HOMEPAGE -->
-<section class="hero" id="home">
-<div class="wrap hero-grid">
-
-<div>
-<div class="eyebrow">Wisdom • Comedy • Motivation • Entertainment</div>
-
-<h1>MASTER<br><span>CHURCHY</span></h1>
-
-<p class="lead">
-Welcome to my world, where wisdom meets entertainment.
-Through spoken word, comedy, storytelling and meaningful conversations,
-I inspire people to think, learn, laugh and grow.
-</p>
-
-<a class="btn gold" href="#reason">Explore Reason With Me</a>
-<a class="btn" href="#about">Discover My World</a>
-</div>
-
-<img class="profile"
-src="master-churchy.png"
-alt="Master Churchy official portrait">
-
-</div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-<div class="wrap">
-
-<div class="tag">Meet the personality</div>
-<h2>More Than Just Words.</h2>
-
-<p class="intro">
-I am Master Churchy — a creative storyteller, spoken-word poet,
-educator and content creator. I believe entertainment can carry
-wisdom, comedy can communicate truth, and ordinary conversations
-can teach extraordinary lessons.
-</p>
-
-<div class="cards">
-
-<article class="card">
-<h3>Wisdom</h3>
-<p>Sharing meaningful perspectives, life lessons and ideas that encourage critical thinking.</p>
-</article>
-
-<article class="card">
-<h3>Entertainment</h3>
-<p>Using creativity, storytelling and humour to make learning enjoyable and relatable.</p>
-</article>
-
-<article class="card">
-<h3>Purpose</h3>
-<p>Encouraging resilience, faith, personal development and purposeful living.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- REASON WITH ME -->
-<section class="alt" id="reason">
-<div class="wrap">
-
-<div class="tag">My signature programme</div>
-
-<div class="feature">
-<div class="tag">Think Beyond the Surface</div>
-
-<h2>REASON WITH ME</h2>
-
-<p class="quote">
-"Don't just accept everything you see. Pause, think, understand and reason."
-</p>
-
-<p class="intro">
-A creative conversation series exploring life, relationships,
-character, human behaviour, wisdom and everyday experiences.
-We laugh, reflect, learn and challenge our thinking.
-</p>
-
-<a class="btn gold"
-href="https://www.tiktok.com/@master_churchy"
-target="_blank" rel="noopener">
-Watch on TikTok
-</a>
-</div>
-
-</div>
-</section>
-
-<!-- CONTENT -->
-<section id="works">
-<div class="wrap">
-
-<div class="tag">Explore my creative world</div>
-<h2>Content With Purpose.</h2>
-
-<div class="cards">
-
-<article class="card">
-<h3>Spoken Word</h3>
-<p>Poetry and performances about faith, life, resilience, relationships and personal growth.</p>
-</article>
-
-<article class="card">
-<h3>Gold Mentality</h3>
-<p>Developing a mindset of value, discipline, confidence, character and excellence.</p>
-<p>
-Gold is not defined by appearance; it is defined by value.
-Develop your character, protect your self-worth, embrace
-discipline and never compromise your principles.
-Your true value begins with who you are, not what you possess.
-</p> 
-  <div class="video-card">
-  <h3>The Gold Mentality</h3>
-  <div class="video-wrapper">
-    <iframe
-      src="https://www.youtube.com/embed/aHYCGIBV8aM"
-      title="The Gold Mentality - Master Churchy"
-      allowfullscreen>
-    </iframe>
-  </div>
-  <p>Master Churchy — Wisdom, Growth and Excellence.</p>
-</div></article>
-
-<article class="card">
-<h3>Churchy Comedy & Satire</h3>
-<p>Relatable humour, observations and entertaining stories with thoughtful lessons.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<!-- WEALTH MINDSET -->
-<section class="alt" id="wealth">
-<div class="wrap">
-
-<div class="tag">Learning • Growth • Opportunity</div>
-<h2>The Wealth Mindset</h2>
-
-<p class="intro">
-An educational and motivational series exploring financial awareness,
-discipline, networking, leadership, opportunities and personal development.
-Building a better mindset is part of building a better future.
-</p>
-
-<a class="btn gold" href="#contact">Explore the Brand</a>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-<div class="wrap">
-
-<div class="contact-box">
-<div class="tag">Let's connect</div>
-<h2>Be Part of the Conversation.</h2>
-
-<p class="intro">
-For collaborations, speaking opportunities, creative projects
-and enquiries, connect with Master Churchy through social media.
-</p>
-
-<div class="socials">
-<a href="https://www.tiktok.com/@master_churchy"
-target="_blank" rel="noopener">TikTok</a>
-
-<a href="https://www.instagram.com/master_churchy/"
-target="_blank" rel="noopener">Instagram</a>
-</div>
-</div>
-
-</div>
-</section>
-
-</main>
-
-
-
-<section id="about" class="about-section">
-  <div class="about-content">
-    <h2>ABOUT MASTER CHURCHY</h2>
-
-    <p>
-      Master Churchy is a Nigerian creative personality,
-      spoken-word artist, storyteller, educator and
-      entertainer passionate about wisdom, personal
-      development, faith and meaningful entertainment.
-    </p>
-
-    <p>
-      Through words, creativity, humour and everyday
-      life experiences, Master Churchy inspires people
-      to think differently, discover their potential
-      and approach life with greater understanding.
-    </p>
-
-    <h3>WHAT I STAND FOR</h3>
-
-    <ul>
-      <li><strong>Wisdom:</strong> Practical lessons for everyday life.</li>
-      <li><strong>Motivation:</strong> Encouraging people to believe in their potential.</li>
-      <li><strong>Entertainment:</strong> Comedy, storytelling and creativity.</li>
-      <li><strong>Faith:</strong> Promoting positive values and faith in God.</li>
-      <li><strong>Personal Development:</strong> Confidence, resilience and continuous learning.</li>
-    </ul>
-
-    <h3>MY SIGNATURE PROGRAMMES</h3>
-
-    <p><strong>Reason With Me:</strong> Real-life observations, wisdom, comedy and thought-provoking conversations.</p>
-
-    <p><strong>Gold Mentality:</strong> Self-worth, confidence, character and personal growth.</p>
-
-    <p><strong>The Wealth Mindset:</strong> Financial awareness, opportunities, discipline and wealth-building principles.</p>
-
-    <h3>MY MISSION</h3>
-
-    <p>
-      To inspire, educate and entertain through
-      creativity, meaningful conversations and
-      practical wisdom.
-    </p>
-
-    <h3>MORE THAN ENTERTAINMENT, A VOICE OF WISDOM.</h3>
-  </div>
-</section>
-
-<style>
-.about-section {
-  background: #080b18;
-  color: #fff;
-  padding: 55px 20px;
-}
-
-.about-content {
-  max-width: 850px;
-  margin: auto;
-  line-height: 1.8;
-}
-
-.about-section h2,
-.about-section h3 {
-  color: #d4af37;
-}
-
-.about-section h2 {
   text-align: center;
-  letter-spacing: 2px;
+  padding: 35px 15px;
 }
 
-.about-section li {
-  margin-bottom: 10px;
+.profile-photo {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #d4af37;
+  margin-bottom: 15px;
 }
 
-.about-section strong {
+.hero h2 {
   color: #d4af37;
-}
-</style>
-  <section id="connect" class="social-section">
-  <h2>CONNECT WITH MASTER CHURCHY</h2>
-  <p>Wisdom • Comedy • Motivation • Entertainment</p>
-
-  <div class="social-links">
-    <a href="https://youtube.com/@master_churchy"
-       target="_blank">▶ YouTube</a>
-
-    <a href="https://www.facebook.com/share/1L2RbGX35y/"
-       target="_blank">Facebook</a>
-
-    <a href="https://www.instagram.com/master_churchy"
-       target="_blank">Instagram</a>
-
-    <a href="https://www.tiktok.com/@master_churchy"
-       target="_blank">TikTok</a>
-
-    <a href="https://wa.me/2348081805750"
-       target="_blank">WhatsApp</a>
-  </div>
-</section>
-
-<style>
-.social-section {
-  background: #080b18;
-  color: white;
-  text-align: center;
-  padding: 55px 20px;
+  font-size: 27px;
 }
 
-.social-section h2 {
+.hero p {
+  color: #c5cee0;
+}
+
+section {
+  margin: 35px 0;
+}
+
+h3 {
   color: #d4af37;
-  letter-spacing: 2px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #263c68;
+  padding-bottom: 8px;
+}
+
+.work {
+  background: #111c35;
+  border-left: 4px solid #d4af37;
+  padding: 18px;
+  margin-bottom: 13px;
+  border-radius: 7px;
+}
+
+.work h4 {
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.work p {
+  color: #c5cee0;
+  font-size: 14px;
 }
 
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 25px;
+  gap: 12px;
 }
 
 .social-links a {
+  text-decoration: none;
   background: #14264d;
   color: #d4af37;
   border: 1px solid #d4af37;
-  padding: 13px 22px;
-  border-radius: 8px;
-  text-decoration: none;
+  padding: 10px 17px;
+  border-radius: 7px;
   font-weight: bold;
 }
 
@@ -536,23 +120,94 @@ target="_blank" rel="noopener">Instagram</a>
   background: #d4af37;
   color: #080b18;
 }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #d4af37;
+  border-top: 1px solid #263c68;
+  font-size: 13px;
+}
 </style>
+</head>
 
-  <footer>
-<div class="wrap">
-© <span id="year"></span> Master Churchy.
-All Rights Reserved.
-<br>
-<span style="color:#e6bd62">
-Wisdom • Comedy • Motivation • Entertainment
-</span>
-</div>
+<body>
+
+<header>
+  <h1>MASTER CHURCHY</h1>
+  <p>WISDOM • CREATIVITY • ENTERTAINMENT</p>
+</header>
+
+<main class="container">
+
+  <div class="hero">
+    <img src="churchy.png"
+         alt="Master Churchy"
+         class="profile-photo">
+
+    <h2>MASTER CHURCHY</h2>
+    <p>Spoken Word Artist | Storyteller | Educator | Entertainer</p>
+    <p>Inspiring minds through words, wisdom and creativity.</p>
+  </div>
+
+  <section>
+    <h3>ABOUT MASTER CHURCHY</h3>
+    <p>
+      Master Churchy is a Nigerian creative personality,
+      spoken-word artist, storyteller, educator and
+      entertainer passionate about wisdom, faith,
+      motivation and meaningful entertainment.
+    </p>
+  </section>
+
+  <section>
+    <h3>MY WORKS</h3>
+
+    <div class="work">
+      <h4>REASON WITH ME</h4>
+      <p>
+        The flagship creative series exploring life,
+        wisdom, human behaviour and everyday experiences.
+      </p>
+    </div>
+
+    <div class="work">
+      <h4>Gold Mentality</h4>
+      <p>Self-worth, confidence, character and personal growth.</p>
+    </div>
+
+    <div class="work">
+      <h4>The Wealth Mindset</h4>
+      <p>Financial awareness, discipline, opportunities and wealth principles.</p>
+    </div>
+
+    <div class="work">
+      <h4>Comedy Satire</h4>
+      <p>Humour, social observations and entertaining life lessons.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>CONNECT WITH MASTER CHURCHY</h3>
+
+    <div class="social-links">
+      <a href="https://youtube.com/@master_churchy" target="_blank" rel="noopener">YouTube</a>
+
+      <a href="https://www.facebook.com/share/1L2RbGX35y/" target="_blank" rel="noopener">Facebook</a>
+
+      <a href="https://www.instagram.com/master_churchy" target="_blank" rel="noopener">Instagram</a>
+
+      <a href="https://www.tiktok.com/@master_churchy" target="_blank" rel="noopener">TikTok</a>
+
+      <a href="https://wa.me/2348081805750" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 MASTER CHURCHY. ALL RIGHTS RESERVED.
 </footer>
-
-<script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
-</script>
 
 </body>
 </html>
