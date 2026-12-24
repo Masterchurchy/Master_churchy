@@ -25,6 +25,7 @@ a{color:#e6bd62;overflow-wrap:anywhere}.submission h3{color:#e6bd62;margin:0 0 8
 <section class="panel" id="login">
 <h2>Administrator Login</h2>
 <p class="muted">Sign in with the administrator account.</p>
+<p id="loginMessage" class="muted" role="status" aria-live="polite"></p>
 <form id="loginForm">
 <label for="email">Gmail address</label><input id="email" type="email" value="kmight25@gmail.com" autocomplete="username" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
@@ -98,7 +99,21 @@ async function publishSong(id,button){
  notice("Published successfully: "+(data.published_url||""),true);await loadRows();
 }
 async function setStatus(id,status,button){button.disabled=true;const {error}=await db.from("music_submissions").update({status}).eq("id",id);if(error){notice("Update failed: "+error.message);button.disabled=false}else{notice("Submission marked "+status+".",true);await loadRows()}}
-document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginBtn");b.disabled=true;b.textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});b.disabled=false;b.textContent="Sign in";if(error){alert("Login failed: "+error.message);return}await showSession()});
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const b=document.getElementById("loginBtn"), status=document.getElementById("loginMessage");
+ b.disabled=true;b.textContent="Signing in…";status.textContent="Checking administrator login…";
+ const {data,error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});
+ b.disabled=false;b.textContent="Sign in";
+ if(error){status.textContent="Login failed: "+error.message;return}
+ if(!data.session){status.textContent="Login returned no active session. Please check Supabase Auth settings.";return}
+ const signedEmail=(data.user?.email||"").trim().toLowerCase();
+ if(signedEmail!==ADMIN_EMAIL.toLowerCase()){status.textContent="Signed in as "+signedEmail+", but this dashboard only allows "+ADMIN_EMAIL+". Please use the correct account.";await db.auth.signOut();return}
+ status.textContent="Login successful. Loading submissions…";
+ loginBox.style.display="none";app.style.display="block";
+ document.getElementById("who").textContent="Signed in as "+data.user.email;
+ await loadRows();
+});
 document.getElementById("testEmail").onclick=async()=>{const b=document.getElementById("testEmail");b.disabled=true;b.textContent="Sending test…";notice("Sending a test email to the administrator Gmail address…");const {data,error}=await db.functions.invoke("send-music-notification",{body:{}});b.disabled=false;b.textContent="Test email connection";if(error){notice("Test failed: "+error.message);return}if(data?.error){notice("Test failed: "+data.error);return}notice("Test email request accepted. Check the administrator Gmail inbox and Spam folder.",true)};\ndocument.getElementById("refresh").onclick=loadRows;
 document.getElementById("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 // Session is checked on page load and immediately after sign-in. Avoid calling auth methods inside onAuthStateChange.
