@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover featured independent artists and songs on Master Churchy Music Promotion. Explore new music and listen to featured releases.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://masterchurchy.github.io/Master_churchy/music-library.html">
+<meta name="theme-color" content="#080b18">
+<title>Featured Music Library | Master Churchy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b18;color:#fff;font:16px/1.7 Georgia,serif}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#0c1224;border-bottom:1px solid #d4af37}
+nav a,footer a{color:#e6bd62;text-decoration:none;padding:7px;font:12px Arial,sans-serif}
+header{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#080b18,#172044);border-bottom:1px solid #d4af37}
+.brand{color:#d4af37;letter-spacing:4px;font:13px Arial,sans-serif}h1{color:#e6bd62;font-size:clamp(32px,7vw,52px);margin:12px 0}
+header p,.muted{color:#aebbd4}main{max-width:900px;margin:auto;padding:35px 18px}
+.intro{text-align:center;margin-bottom:28px}.intro h2{color:#e6bd62}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:#10172b;border:1px solid #343d55;border-radius:12px;padding:20px;overflow:hidden}
+.card img{width:100%;max-height:240px;object-fit:cover;border-radius:8px}
+.card h2{font-size:22px;color:#e6bd62;margin:12px 0 2px}.card p{color:#aebbd4;overflow-wrap:anywhere}
+.listen{display:inline-block;margin-top:12px;background:#d4af37;color:#080b18;padding:10px 18px;border-radius:5px;text-decoration:none;font:bold 14px Arial,sans-serif}
+#state{text-align:center;padding:25px;color:#aebbd4}.submit{text-align:center;margin:35px 0;padding:24px;border:1px solid #8f762f;border-radius:10px}
+footer{text-align:center;padding:25px;border-top:1px solid #343d55;color:#aebbd4;font-size:13px}
+</style>
+</head>
+<body>
+<nav><a href="index.html">HOME</a><a href="music.html">MY MUSIC</a><a href="music-submit.html">SUBMIT MUSIC</a><a href="reason-with-me.html">REASON WITH ME</a></nav>
+<header><div class="brand">MASTER CHURCHY MUSIC PROMOTION</div><h1>Featured Music Library</h1><p>Discover independent artists, explore their sound and support their music.</p></header>
+<main>
+<section class="intro"><h2>Featured Artists & Songs</h2><p class="muted">Only approved and published submissions appear here.</p></section>
+<div id="state" aria-live="polite">Loading featured music…</div>
+<section class="grid" id="songs"></section>
+<section class="submit"><h2 style="color:#e6bd62">Are you an independent artist?</h2><p class="muted">Submit your song for review and a chance to be featured.</p><a class="listen" href="music-submit.html">Submit Your Song</a></section>
+</main>
+<footer>© 2026 Master Churchy. All Rights Reserved.<p><a href="index.html">Back to Home</a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=window.supabase.createClient("https://zimdpyhhqiobpjxtzwkw.supabase.co","sb_publishable_PpRuLRZ2TX8Wu6R4euYANg_9Il27FTh");
+const state=document.getElementById("state"),songs=document.getElementById("songs");
+function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return ""}}
+function addText(parent,tag,value){const n=document.createElement(tag);n.textContent=value||"";parent.append(n);return n}
+async function load(){
+const {data,error}=await db.from("published_music").select("artist_name,song_title,genre,release_date,artwork_url,artist_bio,social_link,streaming_url,published_url,created_at").order("created_at",{ascending:false});
+if(error){state.textContent="The music library is being prepared. Please check back soon.";return}
+if(!data||!data.length){state.textContent="No songs have been published yet. Be the first artist to submit your music.";return}
+state.remove();
+for(const item of data){
+const card=document.createElement("article");card.className="card";
+const art=safeUrl(item.artwork_url);if(art){const img=document.createElement("img");img.src=art;img.alt=item.song_title+" artwork";img.loading="lazy";card.append(img)}
+addText(card,"h2",item.song_title);addText(card,"p","By "+item.artist_name);addText(card,"p","Genre: "+item.genre);
+if(item.artist_bio)addText(card,"p",item.artist_bio);
+const listen=safeUrl(item.streaming_url);if(listen){const a=addText(card,"a","Listen to song");a.href=listen;a.target="_blank";a.rel="noopener noreferrer";a.className="listen"}
+const detail=safeUrl(item.published_url);if(detail){const a=addText(card,"a","View feature");a.href=detail;a.className="listen";a.style.marginLeft="7px"}
+const social=safeUrl(item.social_link);if(social){const a=addText(card,"a","Artist profile");a.href=social;a.target="_blank";a.rel="noopener noreferrer";a.style.display="block";a.style.marginTop="12px"}
+songs.append(card)
+}
+}
+load();
+</script>
+</body></html>
