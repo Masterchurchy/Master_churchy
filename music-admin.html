@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080b18">
+<title>Music Review Dashboard | Master Churchy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b18;color:#f5f5f5;font:15px/1.6 Arial,sans-serif}
+header{padding:25px 16px;text-align:center;background:#101a35;border-bottom:1px solid #d4af37}
+h1{color:#e6bd62;margin:5px}header p{color:#aebbd4;margin:4px}
+main{max-width:950px;margin:28px auto;padding:0 15px 45px}
+.panel,.submission{background:#10172b;border:1px solid #263c68;border-radius:10px;padding:20px;margin-bottom:18px}
+label{display:block;color:#e6bd62;margin:10px 0 5px;font-weight:bold}
+input{width:100%;padding:12px;background:#080f20;border:1px solid #43506b;border-radius:6px;color:white}
+button{padding:11px 16px;border:0;border-radius:6px;background:#d4af37;color:#080b18;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#263c68;color:#fff}button.reject{background:#7b3030;color:white}
+button:disabled{opacity:.5}#app{display:none}.muted{color:#aebbd4;font-size:13px}.status{color:#e6bd62;font-weight:bold}
+#message{margin:12px 0;padding:10px;border-radius:6px;display:none;overflow-wrap:anywhere}
+a{color:#e6bd62;overflow-wrap:anywhere}.submission h3{color:#e6bd62;margin:0 0 8px}
+.details{overflow-wrap:anywhere}.actions{margin-top:12px}
+</style></head>
+<body>
+<header><h1>Master Churchy</h1><p>Private Music Review Dashboard</p></header>
+<main>
+<section class="panel" id="login">
+<h2>Administrator Login</h2>
+<p class="muted">Sign in with the administrator account.</p>
+<form id="loginForm">
+<label for="email">Gmail address</label><input id="email" type="email" value="kmight25@gmail.com" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="loginBtn">Sign in</button>
+</form></section>
+<section id="app">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">Song submissions</h2><span class="muted" id="who"></span></div><div><button class="secondary" id="refresh">Refresh</button><button class="secondary" id="logout">Log out</button></div></div>
+<div id="message" role="status" aria-live="polite"></div>
+</div>
+<div id="list"><p class="muted">Loading submissions…</p></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const ADMIN_EMAIL = "kmight25@gmail.com";
+const db = window.supabase.createClient("https://zimdpyhhqiobpjxtzwkw.supabase.co","sb_publishable_PpRuLRZ2TX8Wu6R4euYANg_9Il27FTh");
+const loginBox=document.getElementById("login"), app=document.getElementById("app"), msg=document.getElementById("message"), list=document.getElementById("list");
+function notice(t,ok=false){msg.style.display="block";msg.style.background=ok?"#123326":"#3b2020";msg.style.color=ok?"#b8f0d1":"#ffd0d0";msg.textContent=t}
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function addLink(parent,url,label){if(!url)return;const a=el("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";parent.append(a)}
+async function showSession(){
+ const {data:{session}}=await db.auth.getSession();
+ if(session && session.user.email?.toLowerCase()===ADMIN_EMAIL){loginBox.style.display="none";app.style.display="block";document.getElementById("who").textContent="Signed in as "+session.user.email;await loadRows()}
+ else {if(session) await db.auth.signOut();loginBox.style.display="block";app.style.display="none"}
+}
+async function loadRows(){
+ list.replaceChildren(el("p","Loading submissions…","muted"));
+ const {data,error}=await db.from("music_submissions").select("id,artist_name,song_title,genre,release_date,streaming_url,artwork_url,artist_bio,contact_email,social_link,status,created_at").order("created_at",{ascending:false});
+ if(error){list.replaceChildren(el("p","Could not load submissions: "+error.message));return}
+ list.replaceChildren();
+ if(!data.length){list.append(el("p","No submissions yet.","muted"));return}
+ for(const item of data){
+  const card=el("article",undefined,"submission"), title=el("h3",item.song_title+" — "+item.artist_name);
+  card.append(title,el("div","Status: "+item.status.toUpperCase(),"status"));
+  const info=el("div",undefined,"details");
+  info.append(el("p","Genre: "+item.genre+" · Submitted: "+new Date(item.created_at).toLocaleString()));
+  if(item.release_date)info.append(el("p","Release date: "+item.release_date));
+  info.append(el("p","Contact: "+item.contact_email));
+  if(item.artist_bio)info.append(el("p",item.artist_bio));
+  if(item.streaming_url){const p=el("p","Official listening link: ");addLink(p,item.streaming_url,"Open song");info.append(p)}
+  if(item.artwork_url){const p=el("p","Artwork: ");addLink(p,item.artwork_url,"View artwork");info.append(p)}
+  if(item.social_link){const p=el("p","Artist profile: ");addLink(p,item.social_link,"Open profile");info.append(p)}
+  card.append(info);
+  const actions=el("div",undefined,"actions");
+  if(item.status!=="approved"){const b=el("button","Approve");b.onclick=()=>setStatus(item.id,"approved",b);actions.append(b)}
+  if(item.status!=="rejected"){const b=el("button","Reject","reject");b.onclick=()=>setStatus(item.id,"rejected",b);actions.append(b)}
+  if(item.status!=="pending"){const b=el("button","Return to pending","secondary");b.onclick=()=>setStatus(item.id,"pending",b);actions.append(b)}
+  card.append(actions);list.append(card);
+ }
+}
+async function setStatus(id,status,button){button.disabled=true;const {error}=await db.from("music_submissions").update({status}).eq("id",id);if(error){notice("Update failed: "+error.message);button.disabled=false}else{notice("Submission marked "+status+".",true);await loadRows()}}
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginBtn");b.disabled=true;b.textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});b.disabled=false;b.textContent="Sign in";if(error){alert("Login failed: "+error.message);return}await showSession()});
+document.getElementById("refresh").onclick=loadRows;
+document.getElementById("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+db.auth.onAuthStateChange(()=>{showSession()});
+showSession();
+</script></body></html>
