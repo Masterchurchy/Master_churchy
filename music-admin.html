@@ -53,7 +53,7 @@ async function showSession(){
 }
 async function loadRows(){
  list.replaceChildren(el("p","Loading submissions…","muted"));
- const {data,error}=await db.from("music_submissions").select("id,artist_name,song_title,genre,release_date,streaming_url,artwork_url,artist_bio,contact_email,social_link,status,created_at").order("created_at",{ascending:false});
+ const {data,error}=await db.from("music_submissions").select("id,artist_name,song_title,genre,release_date,streaming_url,artwork_url,artist_bio,contact_email,social_link,status,created_at,published_url,slug,published_at").order("created_at",{ascending:false});
  if(error){list.replaceChildren(el("p","Could not load submissions: "+error.message));return}
  list.replaceChildren();
  if(!data.length){list.append(el("p","No submissions yet.","muted"));return}
@@ -68,13 +68,22 @@ async function loadRows(){
   if(item.streaming_url){const p=el("p","Official listening link: ");addLink(p,item.streaming_url,"Open song");info.append(p)}
   if(item.artwork_url){const p=el("p","Artwork: ");addLink(p,item.artwork_url,"View artwork");info.append(p)}
   if(item.social_link){const p=el("p","Artist profile: ");addLink(p,item.social_link,"Open profile");info.append(p)}
+  if(item.published_url){const p=el("p","Published page: ");addLink(p,item.published_url,"Open published page");info.append(p)}
   card.append(info);
   const actions=el("div",undefined,"actions");
+  if(item.status==="approved" && !item.published_url){const b=el("button","Publish to website");b.onclick=()=>publishSong(item.id,b);actions.append(b)}
   if(item.status!=="approved"){const b=el("button","Approve");b.onclick=()=>setStatus(item.id,"approved",b);actions.append(b)}
   if(item.status!=="rejected"){const b=el("button","Reject","reject");b.onclick=()=>setStatus(item.id,"rejected",b);actions.append(b)}
   if(item.status!=="pending"){const b=el("button","Return to pending","secondary");b.onclick=()=>setStatus(item.id,"pending",b);actions.append(b)}
   card.append(actions);list.append(card);
  }
+}
+async function publishSong(id,button){
+ button.disabled=true;button.textContent="Publishing…";notice("Publishing song page…");
+ const {data,error}=await db.functions.invoke("publish-approved-song",{body:{submission_id:id}});
+ if(error){notice("Publishing failed: "+error.message);button.disabled=false;button.textContent="Publish to website";return}
+ if(data?.error){notice("Publishing failed: "+data.error);button.disabled=false;button.textContent="Publish to website";return}
+ notice("Published successfully: "+(data.published_url||""),true);await loadRows();
 }
 async function setStatus(id,status,button){button.disabled=true;const {error}=await db.from("music_submissions").update({status}).eq("id",id);if(error){notice("Update failed: "+error.message);button.disabled=false}else{notice("Submission marked "+status+".",true);await loadRows()}}
 document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginBtn");b.disabled=true;b.textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});b.disabled=false;b.textContent="Sign in";if(error){alert("Login failed: "+error.message);return}await showSession()});
