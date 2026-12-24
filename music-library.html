@@ -16,7 +16,7 @@ header{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#08
 .brand{color:#d4af37;letter-spacing:4px;font:13px Arial,sans-serif}h1{color:#e6bd62;font-size:clamp(32px,7vw,52px);margin:12px 0}
 header p,.muted{color:#aebbd4}main{max-width:900px;margin:auto;padding:35px 18px}
 .intro{text-align:center;margin-bottom:28px}.intro h2{color:#e6bd62}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}\n.filters{display:none;grid-template-columns:2fr 1fr;gap:12px;margin:22px 0}\n.filters input,.filters select{width:100%;padding:13px;background:#10172b;border:1px solid #43506b;border-radius:7px;color:#fff;font:15px Arial,sans-serif}\n@media(max-width:560px){.filters{grid-template-columns:1fr}}
 .card{background:#10172b;border:1px solid #343d55;border-radius:12px;padding:20px;overflow:hidden}
 .card img{width:100%;max-height:240px;object-fit:cover;border-radius:8px}
 .card h2{font-size:22px;color:#e6bd62;margin:12px 0 2px}.card p{color:#aebbd4;overflow-wrap:anywhere}
@@ -39,24 +39,42 @@ footer{text-align:center;padding:25px;border-top:1px solid #343d55;color:#aebbd4
 <script>
 const db=window.supabase.createClient("https://zimdpyhhqiobpjxtzwkw.supabase.co","sb_publishable_PpRuLRZ2TX8Wu6R4euYANg_9Il27FTh");
 const state=document.getElementById("state"),songs=document.getElementById("songs");
+const filters=document.getElementById("filters"),search=document.getElementById("search"),genre=document.getElementById("genre");
+let allSongs=[];
 function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:""}catch{return ""}}
 function addText(parent,tag,value){const n=document.createElement(tag);n.textContent=value||"";parent.append(n);return n}
+function render(){
+ const term=search.value.trim().toLowerCase(),selected=genre.value;
+ const filtered=allSongs.filter(item=>{
+  const hay=[item.song_title,item.artist_name,item.genre,item.artist_bio].join(" ").toLowerCase();
+  return (!term||hay.includes(term))&&(!selected||item.genre===selected);
+ });
+ songs.replaceChildren();
+ state.textContent=filtered.length?"Showing "+filtered.length+" of "+allSongs.length+" featured song(s).":"No songs match your search. Try another title, artist or genre.";
+ for(const item of filtered){
+  const card=document.createElement("article");card.className="card";
+  const art=safeUrl(item.artwork_url);
+  if(art){const img=document.createElement("img");img.src=art;img.alt=item.song_title+" artwork";img.loading="lazy";card.append(img)}
+  addText(card,"h2",item.song_title);addText(card,"p","By "+item.artist_name);addText(card,"p","Genre: "+item.genre);
+  if(item.artist_bio)addText(card,"p",item.artist_bio);
+  const listen=safeUrl(item.streaming_url);
+  if(listen){const a=addText(card,"a","Listen to song");a.href=listen;a.target="_blank";a.rel="noopener noreferrer";a.className="listen"}
+  const detail=safeUrl(item.published_url);
+  if(detail){const a=addText(card,"a","View feature");a.href=detail;a.className="listen";a.style.marginLeft="7px"}
+  const social=safeUrl(item.social_link);
+  if(social){const a=addText(card,"a","Artist profile");a.href=social;a.target="_blank";a.rel="noopener noreferrer";a.style.display="block";a.style.marginTop="12px"}
+  songs.append(card);
+ }
+}
 async function load(){
-const {data,error}=await db.from("published_music").select("artist_name,song_title,genre,release_date,artwork_url,artist_bio,social_link,streaming_url,published_url,created_at").order("created_at",{ascending:false});
-if(error){state.textContent="The music library is being prepared. Please check back soon.";return}
-if(!data||!data.length){state.textContent="No songs have been published yet. Be the first artist to submit your music.";return}
-state.remove();
-for(const item of data){
-const card=document.createElement("article");card.className="card";
-const art=safeUrl(item.artwork_url);if(art){const img=document.createElement("img");img.src=art;img.alt=item.song_title+" artwork";img.loading="lazy";card.append(img)}
-addText(card,"h2",item.song_title);addText(card,"p","By "+item.artist_name);addText(card,"p","Genre: "+item.genre);
-if(item.artist_bio)addText(card,"p",item.artist_bio);
-const listen=safeUrl(item.streaming_url);if(listen){const a=addText(card,"a","Listen to song");a.href=listen;a.target="_blank";a.rel="noopener noreferrer";a.className="listen"}
-const detail=safeUrl(item.published_url);if(detail){const a=addText(card,"a","View feature");a.href=detail;a.className="listen";a.style.marginLeft="7px"}
-const social=safeUrl(item.social_link);if(social){const a=addText(card,"a","Artist profile");a.href=social;a.target="_blank";a.rel="noopener noreferrer";a.style.display="block";a.style.marginTop="12px"}
-songs.append(card)
+ const {data,error}=await db.from("published_music").select("artist_name,song_title,genre,release_date,artwork_url,artist_bio,social_link,streaming_url,published_url,created_at").order("created_at",{ascending:false});
+ if(error){state.textContent="The music library is being prepared. Please check back soon.";return}
+ allSongs=data||[];
+ if(!allSongs.length){state.textContent="No songs have been published yet. Be the first artist to submit your music.";return}
+ const genres=[...new Set(allSongs.map(item=>item.genre).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ for(const name of genres){const option=document.createElement("option");option.value=name;option.textContent=name;genre.append(option)}
+ filters.style.display="grid";
+ search.addEventListener("input",render);genre.addEventListener("change",render);render();
 }
-}
-load();
-</script>
+load();</script>
 </body></html>
