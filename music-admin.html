@@ -89,6 +89,6 @@ async function setStatus(id,status,button){button.disabled=true;const {error}=aw
 document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginBtn");b.disabled=true;b.textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});b.disabled=false;b.textContent="Sign in";if(error){alert("Login failed: "+error.message);return}await showSession()});
 document.getElementById("testEmail").onclick=async()=>{const b=document.getElementById("testEmail");b.disabled=true;b.textContent="Sending test…";notice("Sending a test email to the administrator Gmail address…");const {data,error}=await db.functions.invoke("send-music-notification",{body:{}});b.disabled=false;b.textContent="Test email connection";if(error){notice("Test failed: "+error.message);return}if(data?.error){notice("Test failed: "+data.error);return}notice("Test email request accepted. Check the administrator Gmail inbox and Spam folder.",true)};\ndocument.getElementById("refresh").onclick=loadRows;
 document.getElementById("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
-db.auth.onAuthStateChange(()=>{showSession()});
+// Session is checked on page load and immediately after sign-in. Avoid calling auth methods inside onAuthStateChange.
 showSession();
 </script></body></html>
