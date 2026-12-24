@@ -32,7 +32,7 @@ a{color:#e6bd62;overflow-wrap:anywhere}.submission h3{color:#e6bd62;margin:0 0 8
 </form></section>
 <section id="app">
 <div class="panel">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">Song submissions</h2><span class="muted" id="who"></span></div><div><button class="secondary" id="refresh">Refresh</button><button class="secondary" id="logout">Log out</button></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">Song submissions</h2><span class="muted" id="who"></span></div><div><button class="secondary" id="refresh">Refresh</button><button class="secondary" id="testEmail">Test email connection</button><button class="secondary" id="logout">Log out</button></div></div>
 <div id="message" role="status" aria-live="polite"></div>
 </div>
 <div id="list"><p class="muted">Loading submissions…</p></div>
@@ -87,7 +87,7 @@ async function publishSong(id,button){
 }
 async function setStatus(id,status,button){button.disabled=true;const {error}=await db.from("music_submissions").update({status}).eq("id",id);if(error){notice("Update failed: "+error.message);button.disabled=false}else{notice("Submission marked "+status+".",true);await loadRows()}}
 document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginBtn");b.disabled=true;b.textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});b.disabled=false;b.textContent="Sign in";if(error){alert("Login failed: "+error.message);return}await showSession()});
-document.getElementById("refresh").onclick=loadRows;
+document.getElementById("testEmail").onclick=async()=>{const b=document.getElementById("testEmail");b.disabled=true;b.textContent="Sending test…";notice("Sending a test email to the administrator Gmail address…");const {data,error}=await db.functions.invoke("send-music-notification",{body:{}});b.disabled=false;b.textContent="Test email connection";if(error){notice("Test failed: "+error.message);return}if(data?.error){notice("Test failed: "+data.error);return}notice("Test email request accepted. Check the administrator Gmail inbox and Spam folder.",true)};\ndocument.getElementById("refresh").onclick=loadRows;
 document.getElementById("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 db.auth.onAuthStateChange(()=>{showSession()});
 showSession();
