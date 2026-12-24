@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse independent artists featured on Master Churchy Music Promotion. Discover artists and explore their published songs.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#080b18">
+<link rel="canonical" href="https://masterchurchy.github.io/Master_churchy/artists.html">
+<title>Artist Directory | Master Churchy Music</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b18;color:#fff;font:16px/1.7 Georgia,serif}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:15px;background:#0c1224;border-bottom:1px solid #d4af37}nav a,footer a{color:#e6bd62;text-decoration:none;font:12px Arial,sans-serif}header{text-align:center;padding:48px 18px;background:linear-gradient(135deg,#080b18,#172044);border-bottom:1px solid #d4af37}.brand{color:#d4af37;letter-spacing:4px;font:13px Arial,sans-serif}h1{color:#e6bd62;font-size:clamp(30px,7vw,48px);margin:12px 0}header p,.muted{color:#aebbd4}main{max-width:900px;margin:auto;padding:30px 18px}.controls{display:flex;gap:10px;margin:20px 0}.controls input{width:100%;padding:13px;background:#10172b;border:1px solid #43506b;border-radius:7px;color:white;font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:#10172b;border:1px solid #343d55;border-radius:12px;padding:20px}.card h2{color:#e6bd62}.card p{color:#aebbd4}.view{display:inline-block;background:#d4af37;color:#080b18;padding:9px 16px;border-radius:5px;text-decoration:none;font:bold 13px Arial,sans-serif}#state{text-align:center;color:#aebbd4;padding:20px}footer{text-align:center;padding:24px;border-top:1px solid #343d55;color:#aebbd4;font-size:13px}
+</style></head><body>
+<nav><a href="index.html">HOME</a><a href="music.html">MY MUSIC</a><a href="music-library.html">FEATURED MUSIC</a><a href="music-submit.html">SUBMIT MUSIC</a></nav>
+<header><div class="brand">MASTER CHURCHY MUSIC PROMOTION</div><h1>Artist Directory</h1><p>Meet the independent artists featured in our music library.</p></header>
+<main><div class="controls"><input id="search" type="search" placeholder="Search artists…" aria-label="Search artists"></div><div id="state">Loading artists…</div><section class="grid" id="artists"></section></main>
+<footer>© 2026 Master Churchy. All Rights Reserved.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient("https://zimdpyhhqiobpjxtzwkw.supabase.co","sb_publishable_PpRuLRZ2TX8Wu6R4euYANg_9Il27FTh");
+const state=document.getElementById("state"),grid=document.getElementById("artists"),search=document.getElementById("search");let all=[];
+function render(){const q=search.value.trim().toLowerCase(),rows=all.filter(x=>x.name.toLowerCase().includes(q));grid.replaceChildren();state.textContent=rows.length?rows.length+" artist(s) found.":"No artists match your search.";for(const x of rows){const card=document.createElement("article");card.className="card";const h=document.createElement("h2");h.textContent=x.name;card.append(h);const p=document.createElement("p");p.textContent=x.count+" published song(s)";card.append(p);const a=document.createElement("a");a.className="view";a.textContent="View artist profile";a.href="artist.html?name="+encodeURIComponent(x.name);card.append(a);grid.append(card)}}
+async function load(){const {data,error}=await db.from("published_music").select("artist_name,song_title,artist_bio");if(error){state.textContent="The artist directory is temporarily unavailable.";return}const map=new Map();for(const item of data||[]){const key=item.artist_name;const x=map.get(key)||{name:key,count:0};x.count++;map.set(key,x)}all=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name));if(!all.length){state.textContent="No artists have been featured yet. Check back after the first song is published.";return}search.addEventListener("input",render);render()}
+load();
+</script></body></html>
