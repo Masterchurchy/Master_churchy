@@ -47,9 +47,21 @@ function notice(t,ok=false){msg.style.display="block";msg.style.background=ok?"#
 function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
 function addLink(parent,url,label){if(!url)return;const a=el("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";parent.append(a)}
 async function showSession(){
- const {data:{session}}=await db.auth.getSession();
- if(session && session.user.email?.toLowerCase()===ADMIN_EMAIL){loginBox.style.display="none";app.style.display="block";document.getElementById("who").textContent="Signed in as "+session.user.email;await loadRows()}
- else {if(session) await db.auth.signOut();loginBox.style.display="block";app.style.display="none"}
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){loginBox.style.display="block";app.style.display="none";alert("Session check failed: "+error.message);return}
+ if(session){
+  const signedEmail=(session.user.email||"").trim().toLowerCase();
+  if(signedEmail===ADMIN_EMAIL.trim().toLowerCase()){
+   loginBox.style.display="none";app.style.display="block";
+   document.getElementById("who").textContent="Signed in as "+session.user.email;
+   await loadRows();
+  }else{
+   loginBox.style.display="block";app.style.display="none";
+   notice("This account is signed in as "+(session.user.email||"unknown")+". The dashboard only allows "+ADMIN_EMAIL+". Sign out and use the correct administrator account.");
+  }
+ }else{
+  loginBox.style.display="block";app.style.display="none";
+ }
 }
 async function loadRows(){
  list.replaceChildren(el("p","Loading submissions…","muted"));
