@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Submit your song to Master Churchy Music Promotion for editorial review and possible feature on our independent music discovery platform.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://masterchurchy.github.io/Master_churchy/music-submit.html">
+<meta name="theme-color" content="#080b18">
+<title>Submit Your Music | Master Churchy Music Promotion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b18;color:#f5f5f5;font-family:Arial,sans-serif;line-height:1.7}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px 8px;background:#0c1224;border-bottom:1px solid #d4af37}
+nav a{color:#e6bd62;text-decoration:none;padding:8px;font-size:12px;font-weight:bold}
+header{text-align:center;padding:48px 18px 35px;background:linear-gradient(135deg,#101a35,#080b18);border-bottom:1px solid #263c68}
+.kicker{color:#d4af37;letter-spacing:3px;font-size:11px}h1{color:#e6bd62;font-size:clamp(30px,6vw,46px);margin:10px 0}
+header p{color:#aebbd4;max-width:650px;margin:auto}
+main{max-width:760px;margin:35px auto;padding:0 17px 50px}
+.notice{background:#111c35;border:1px solid #8f762f;border-radius:9px;padding:16px;color:#c5cee0;margin-bottom:22px}
+form{background:#10172b;border:1px solid #263c68;border-radius:12px;padding:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+label{display:block;color:#e6bd62;font-weight:bold;font-size:13px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #43506b;border-radius:6px;background:#080f20;color:#fff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.field{margin-bottom:16px}.check{display:flex;gap:10px;align-items:flex-start;color:#c5cee0;font-size:13px;margin:18px 0}.check input{width:auto;margin-top:5px}
+button{width:100%;padding:14px;background:#d4af37;color:#080b18;border:0;border-radius:6px;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#message{margin-top:15px;padding:12px;border-radius:6px;display:none}
+.small{font-size:12px;color:#aebbd4;margin-top:8px}
+footer{text-align:center;padding:25px;color:#aebbd4;background:#0c1224;border-top:1px solid #263c68;font-size:12px}
+footer a{color:#e6bd62}
+</style>
+</head>
+<body>
+<nav>
+<a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="music-submit.html">SUBMIT MUSIC</a><a href="reason-with-me.html">REASON WITH ME</a><a href="videos.html">VIDEOS</a>
+</nav>
+<header>
+<div class="kicker">MASTER CHURCHY PRESENTS</div>
+<h1>Submit Your Music</h1>
+<p>Independent artists: share your release for consideration on Master Churchy Music Promotion.</p>
+</header>
+<main>
+<div class="notice"><strong>Before you submit:</strong> Every submission is reviewed. Sending a song does not guarantee publication, playlist placement or promotion. Submit only music and artwork you own or are authorized to promote. We link to your official streaming page; we do not host or distribute audio files.</div>
+<form id="submissionForm">
+<div class="grid">
+<div class="field"><label for="artist">Artist / stage name *</label><input id="artist" required maxlength="120" autocomplete="name"></div>
+<div class="field"><label for="title">Song title *</label><input id="title" required maxlength="160"></div>
+<div class="field"><label for="genre">Genre *</label><select id="genre" required><option value="">Choose a genre</option><option>Gospel</option><option>Afrobeats</option><option>Afropop</option><option>Hip-hop / Rap</option><option>R&B / Soul</option><option>Highlife</option><option>Reggae / Dancehall</option><option>Pop</option><option>Other</option></select></div>
+<div class="field"><label for="release">Release date</label><input id="release" type="date"></div>
+<div class="field"><label for="stream">Official listening link *</label><input id="stream" type="url" required placeholder="https://..."></div>
+<div class="field"><label for="art">Artwork image link</label><input id="art" type="url" placeholder="https://..."></div>
+<div class="field"><label for="email">Contact email *</label><input id="email" type="email" required maxlength="254" autocomplete="email"></div>
+<div class="field"><label for="social">Artist social/profile link</label><input id="social" type="url" placeholder="https://..."></div>
+</div>
+<div class="field"><label for="bio">Short artist bio / song description *</label><textarea id="bio" required maxlength="1500" placeholder="Tell listeners about the artist and this release."></textarea></div>
+<label class="check"><input id="rights" type="checkbox" required><span>I confirm that I own or have permission to submit this song information, artwork and links, and I authorize Master Churchy Music Promotion to display the submitted promotional materials if the submission is approved.</span></label>
+<button id="submitBtn" type="submit">Submit for Review</button>
+<p class="small">Your submission is private to the review process until approved. Do not enter passwords or upload private files.</p>
+<div id="message" role="status" aria-live="polite"></div>
+</form>
+</main>
+<footer>© 2026 Master Churchy Music Promotion · <a href="music.html">Back to Music</a> · <a href="index.html">Home</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zimdpyhhqiobpjxtzwkw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PpRuLRZ2TX8Wu6R4euYANg_9Il27FTh";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const form = document.getElementById("submissionForm");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+function showMessage(text, ok){
+  message.style.display = "block";
+  message.style.background = ok ? "#123326" : "#3b2020";
+  message.style.color = ok ? "#b8f0d1" : "#ffd0d0";
+  message.textContent = text;
+}
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.style.display = "none";
+  const payload = {
+    artist_name: document.getElementById("artist").value.trim(),
+    song_title: document.getElementById("title").value.trim(),
+    genre: document.getElementById("genre").value,
+    release_date: document.getElementById("release").value || null,
+    streaming_url: document.getElementById("stream").value.trim(),
+    artwork_url: document.getElementById("art").value.trim() || null,
+    contact_email: document.getElementById("email").value.trim(),
+    social_link: document.getElementById("social").value.trim() || null,
+    artist_bio: document.getElementById("bio").value.trim(),
+    rights_confirmed: document.getElementById("rights").checked,
+    status: "pending"
+  };
+  try {
+    const { error } = await db.from("music_submissions").insert(payload);
+    if (error) throw error;
+    form.reset();
+    showMessage("Thank you! Your song has been submitted for review. It will not appear publicly unless approved.", true);
+  } catch (error) {
+    showMessage("Submission could not be sent: " + (error.message || "Please try again later."), false);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit for Review";
+  }
+});
+</script>
+</body>
+</html>
