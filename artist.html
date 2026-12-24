@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Discover an independent artist and their featured music on Master Churchy Music Promotion.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#080b18">
+<title>Artist Profile | Master Churchy Music</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b18;color:#fff;font:16px/1.7 Georgia,serif}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:15px;background:#0c1224;border-bottom:1px solid #d4af37}a{color:#e6bd62}nav a,footer a{text-decoration:none;font:12px Arial,sans-serif}header{text-align:center;padding:48px 18px;background:linear-gradient(135deg,#080b18,#172044);border-bottom:1px solid #d4af37}.brand{color:#d4af37;letter-spacing:4px;font:13px Arial,sans-serif}h1{color:#e6bd62;font-size:clamp(30px,7vw,48px);margin:12px 0}main{max-width:900px;margin:auto;padding:30px 18px}.bio{color:#aebbd4;text-align:center;margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:#10172b;border:1px solid #343d55;border-radius:12px;padding:18px}.card h2{color:#e6bd62}.card img{width:100%;max-height:220px;object-fit:cover;border-radius:8px}.listen{display:inline-block;background:#d4af37;color:#080b18;padding:9px 16px;border-radius:5px;text-decoration:none;font:bold 13px Arial,sans-serif;margin:8px 8px 0 0}#state{text-align:center;color:#aebbd4;padding:20px}footer{text-align:center;padding:24px;border-top:1px solid #343d55;color:#aebbd4;font-size:13px}
+</style></head><body>
+<nav><a href="index.html">HOME</a><a href="music.html">MY MUSIC</a><a href="music-library.html">FEATURED MUSIC</a><a href="artists.html">ARTIST DIRECTORY</a></nav>
+<header><div class="brand">MASTER CHURCHY MUSIC PROMOTION</div><h1 id="artistName">Artist Profile</h1><p>Featured artist on Master Churchy Music Promotion</p></header>
+<main><p class="bio" id="bio"></p><h2 style="color:#e6bd62">Featured Songs</h2><div id="state">Loading artist profile…</div><section class="grid" id="songs"></section></main>
+<footer>© 2026 Master Churchy. All Rights Reserved.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient("https://zimdpyhhqiobpjxtzwkw.supabase.co","sb_publishable_PpRuLRZ2TX8Wu6R4euYANg_9Il27FTh");
+const params=new URLSearchParams(location.search),artist=params.get("name"),state=document.getElementById("state"),songs=document.getElementById("songs");
+function safeUrl(v){try{const u=new URL(v);return u.protocol==="https:"?u.href:""}catch{return ""}}
+function add(p,t,v){const n=document.createElement(t);n.textContent=v||"";p.append(n);return n}
+async function load(){
+if(!artist){state.textContent="No artist was selected. Visit the artist directory.";return}
+const {data,error}=await db.from("published_music").select("artist_name,song_title,genre,artwork_url,artist_bio,streaming_url,published_url,social_link").ilike("artist_name",artist).order("song_title");
+if(error){state.textContent="Artist profile is temporarily unavailable.";return}
+if(!data?.length){state.textContent="No published songs found for this artist.";return}
+document.title=data[0].artist_name+" | Master Churchy Music";
+document.getElementById("artistName").textContent=data[0].artist_name;
+document.getElementById("bio").textContent=data.find(x=>x.artist_bio)?.artist_bio||"Explore featured songs by "+data[0].artist_name+".";
+state.textContent=data.length+" featured song(s).";
+for(const item of data){const card=document.createElement("article");card.className="card";const art=safeUrl(item.artwork_url);if(art){const img=add(card,"img","");img.src=art;img.alt=item.song_title+" artwork"}add(card,"h2",item.song_title);add(card,"p","Genre: "+item.genre);const listen=safeUrl(item.streaming_url);if(listen){const a=add(card,"a","Listen to song");a.href=listen;a.target="_blank";a.rel="noopener noreferrer";a.className="listen"}const feature=safeUrl(item.published_url);if(feature){const a=add(card,"a","View song feature");a.href=feature;a.className="listen"}songs.append(card)}
+}
+load();
+</script></body></html>
